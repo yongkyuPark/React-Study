@@ -7,7 +7,7 @@ const Even = () => {
       console.log("unmount");
     };
   }, []);
-  return <div>짝수입니다!!</div>;
+  return <div>짝수입니다!!!</div>;
 };
 
 export default Even;
