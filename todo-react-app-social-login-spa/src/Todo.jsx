@@ -1,4 +1,4 @@
-import { useState } from "react";
+import React, { useState, useEffect } from "react";
 import {
   ListItem,
   ListItemText,
@@ -20,9 +20,8 @@ const Todo = (props) => {
   };
 
   const checkboxEventHandler = (e) => {
-    const updatedItem = { ...item, done: e.target.checked };
-    setItem(updatedItem);
-    editItem(updatedItem);
+    item.done = e.target.checked;
+    editItem(item);
   };
 
   const deleteEventHandler = () => {
