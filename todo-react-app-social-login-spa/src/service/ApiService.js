@@ -67,3 +67,18 @@ export function signout() {
 export function signup(userDTO) {
   return call("/auth/signup", "POST", userDTO);
 }
+
+// 소셜 로그인 함수: provider에 따라 OAuth2 인증 시작
+export function socialLogin(provider) {
+  // 현재 프론트엔드 URL을 구성
+  const frontendUrl = window.location.protocol + "//" + window.location.host;
+  console.log("frontendUrl = " + frontendUrl);
+
+  // 소셜 로그인 URL로 리다이렉트 (OAuth2 인증 시작)
+  window.location.href =
+    API_BASE_URL +
+    "/oauth2/authorization/" +
+    provider +
+    "?redirect_url=" +
+    frontendUrl;
+}
