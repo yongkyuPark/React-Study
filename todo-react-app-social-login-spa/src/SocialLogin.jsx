@@ -1,43 +1,37 @@
-import React from "react";
 import { Navigate } from "react-router-dom";
 
-// 소셜 로그인 성공 후 리다이렉션 처리하는 컴포넌트
 const SocialLogin = (props) => {
-  // 쿼리 파라미터에서 특정 값을 추출하는 함수
   const getUrlParameter = (name) => {
-    let search = window.location.search; // 현재 URL의 쿼리스트링 부분
-    let params = new URLSearchParams(search); // URLSearchParams로 파싱
-    return params.get(name); // 주어진 name의 파라미터 값을 반환
+    let search = window.location.search;
+    let params = new URLSearchParams(search);
+    return params.get(name);
   };
+
+  const token = getUrlParameter("token");
+
+  console.log("토큰 파싱: " + token);
+
+  if (token) {
+    console.log("로컬스토리지에 토큰 저장" + token);
+    localStorage.setItem("ACCESS_TOKEN", token);
+    return (
+      <Navigate
+        to={{
+          pathname: "/",
+          state: { from: props.location },
+        }}
+      />
+    );
+  } else {
+    return (
+      <Navigate
+        to={{
+          pathname: "/login",
+          state: { from: props.location },
+        }}
+      />
+    );
+  }
 };
-
-const token = getUrlParameter("token"); // 쿼리 파라미터에서 토큰 값 추출
-
-console.log("토큰 파싱: " + token);
-
-// 토큰이 존재할 경우
-if (token) {
-  localStorage.setItem("ACCESS_TOKEN", token); // 토큰을 로컬스토리지에 저장
-
-  // 홈 페이지로 리다이렉션, 이전 위치(state) 정보 함께 전달
-  return (
-    <Navigate
-      to={{
-        pathname: "/",
-        state: { from: props.location },
-      }}
-    />
-  );
-} else {
-  // 토큰이 없을 경우 로그인 페이지로 리다이렉션
-  return (
-    <Navigate
-      to={{
-        pathname: "/login",
-        state: { from: props.location },
-      }}
-    />
-  );
-}
 
 export default SocialLogin;
